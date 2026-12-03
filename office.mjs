@@ -11,7 +11,10 @@ export const VIDEO_EXERCISES=[
 ];
 export const OFFICE_STEPS=VIDEO_EXERCISES.filter(step=>!step.bonus);
 export const OFFICE_SECONDS=OFFICE_STEPS.reduce((sum,step)=>sum+step.seconds,0);
-export function officeStep(elapsedSeconds){let offset=0;for(let i=0;i<OFFICE_STEPS.length;i++){const step=OFFICE_STEPS[i];if(elapsedSeconds<offset+step.seconds)return {...step,index:i,remaining:Math.max(0,Math.ceil(offset+step.seconds-elapsedSeconds))};offset+=step.seconds}return {...OFFICE_STEPS.at(-1),index:OFFICE_STEPS.length-1,remaining:0}}
+export function officeIds(ids){const valid=new Set(VIDEO_EXERCISES.map(e=>e.id));const selected=Array.isArray(ids)?[...new Set(ids)].filter(id=>valid.has(id)):[];return selected.length?selected:OFFICE_STEPS.map(e=>e.id)}
+export function officeSteps(ids){return officeIds(ids).map(id=>({...VIDEO_EXERCISES.find(e=>e.id===id),seconds:60}))}
+export const officeDuration=ids=>officeSteps(ids).reduce((n,e)=>n+e.seconds,0);
+export function officeStep(elapsedSeconds,ids){const steps=officeSteps(ids);let offset=0;for(let i=0;i<steps.length;i++){const step=steps[i];if(elapsedSeconds<offset+step.seconds)return {...step,index:i,remaining:Math.max(0,Math.ceil(offset+step.seconds-elapsedSeconds))};offset+=step.seconds}return {...steps.at(-1),index:steps.length-1,remaining:0}}
 const poses={
 rotate:[{arms:'M83 78L80 110L105 110M117 78L120 110L95 110',hands:'M100 106l6 4-6 4'},{arms:'M83 78L80 110L48 110M117 78L120 110L152 110',hands:'M46 106l-3 4 8 2M154 106l3 4-8 2'}],
 open:[{arms:'M83 78L90 103L90 32M117 78L110 103L110 32',hands:'M86 32h8M106 32h8'},{arms:'M83 78L57 88L57 48M117 78L143 88L143 48',hands:'M53 48h8M139 48h8'}],
