@@ -1,5 +1,5 @@
-import {dayPlan} from './planner.mjs?v=6.13.0';
-import {getLocale,translate} from './i18n.mjs?v=6.13.0';
+import {dayPlan} from './planner.mjs?v=6.13.1';
+import {getLocale,translate} from './i18n.mjs?v=6.13.1';
 export function dayPosition(value){const d=new Date(value);if(!Number.isFinite(+d))throw Error('Invalid time');return (d.getHours()*3600+d.getMinutes()*60+d.getSeconds()+d.getMilliseconds()/1000)/86400*100}
 export function linePlan(state,now=Date.now()){const plan=dayPlan(state,now);return {zones:plan.zones,pauses:plan.events.filter(e=>e.durationSeconds>0&&!['work-start','work-end','sleep','wake','medicine','meals'].includes(e.kind)).map(e=>({...e,position:dayPosition(e.due),past:e.due<now})),position:dayPosition(now)}}
 const labels={WORK:'Работа',AWAKE:'Бодрствование',SLEEP:'Сон'};

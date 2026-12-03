@@ -1,1 +1,1 @@
-import {dayZones} from './day-dials.mjs?v=6.13.0';export function officeAllowed(s,now=Date.now()){const d=new Date(now),h=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;return s.officeOutsideWork===true||dayZones(s,now).some(p=>p.kind==='WORK'&&h>=p.start&&h<p.end)}
+import {dayZones} from './day-dials.mjs?v=6.13.1';export function officeAllowed(s,now=Date.now()){const d=new Date(now),h=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;return s.officeOutsideWork===true||dayZones(s,now).some(p=>p.kind==='WORK'&&h>=p.start&&h<p.end)}
