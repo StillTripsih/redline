@@ -1,21 +1,21 @@
-import {mountPreferences} from './i18n.mjs?v=6.2.0';
-import {getLocale} from './i18n.mjs?v=6.2.0';
-import {createWorkspace} from './workspace.mjs?v=6.2.0';
-import {exerciseSvg} from './office.mjs?v=6.2.0';
-import {modeTemplate,defaultModes,validateModes,suggestDay,routinePlan,compileModeGoal,prepareTemplate} from './routines.mjs?v=6.2.0';
-import {getConnection,connect,disconnect,askAi,applyAiChanges} from './ai.mjs?v=6.2.0';
-import {healthOptions,validateHealth} from './health.mjs?v=6.2.0';
-import {breakOptions,soundOptions,SOUND_EVENTS,validateSettings,validateSound} from './settings.mjs?v=6.2.0';
-import {statistics,achievements,shiftDay,countDays,moveRange} from './statistics.mjs?v=6.2.0';
-import {day,stopwatch,REASONS,goalElapsed,timers} from './core.mjs?v=6.2.0';
+import {mountPreferences} from './i18n.mjs?v=6.3.0';
+import {getLocale} from './i18n.mjs?v=6.3.0';
+import {createWorkspace} from './workspace.mjs?v=6.3.0';
+import {exerciseSvg} from './office.mjs?v=6.3.0';
+import {modeTemplate,defaultModes,validateModes,suggestDay,routinePlan,compileModeGoal,prepareTemplate} from './routines.mjs?v=6.3.0';
+import {getConnection,connect,disconnect,askAi,applyAiChanges} from './ai.mjs?v=6.3.0';
+import {healthOptions,validateHealth} from './health.mjs?v=6.3.0';
+import {breakOptions,soundOptions,SOUND_EVENTS,validateSettings,validateSound} from './settings.mjs?v=6.3.0';
+import {statistics,achievements,shiftDay,countDays,moveRange} from './statistics.mjs?v=6.3.0';
+import {day,stopwatch,REASONS,goalElapsed,timers} from './core.mjs?v=6.3.0';
 const $=id=>document.getElementById(id),el=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n};
 export function mountPanels(api){
 let eventDraft=null;let page='home',soundDraft,settingsDraft,range={start:day(),end:day()},period='1',selected='',lastStats=0,dragged=false;
-const pages={home:'main-page',sound:'sound-page',settings:'settings-page',stats:'stats-page',ai:'ai-page',events:'events-page',calendar:'calendar-page',day:'day-plan-page',wearable:'wearable-page',mode:'mode-detail-page'};const workspace=createWorkspace(api,{show});
+const pages={home:'main-page',details:'details-page',sound:'sound-page',settings:'settings-page',stats:'stats-page',ai:'ai-page',events:'events-page',calendar:'calendar-page',day:'day-plan-page',wearable:'wearable-page',mode:'mode-detail-page'};const workspace=createWorkspace(api,{show});
 function show(name,push=true){document.querySelector('.modal:not([hidden]) [data-close]')?.click();if(!pages[name])name='home';page=name;for(const [key,id]of Object.entries(pages))$(id).hidden=key!==name;if(push)history.pushState({redlinePage:name},'',location.pathname+location.search+(name==='home'?'':'#'+name));window.scrollTo(0,0);if(name==='sound')drawSounds();if(name==='settings')drawSettings();if(name==='stats')drawStats();if(name==='ai')drawAi();if(name==='events')drawEvents();if(['calendar','day','wearable','mode'].includes(name))workspace.draw(name)}
 for(const button of document.querySelectorAll('.page-back'))button.onclick=()=>show('home');
 window.addEventListener('popstate',()=>show(location.hash.slice(1)||'home',false));
-$('event-center').onclick=()=>show('events');$('sound-settings').onclick=()=>show('sound');$('settings').onclick=()=>show('settings');$('stats').onclick=()=>show('calendar');$('stats-ai').onclick=()=>{show('ai');$('ai-form').querySelector('details')?.setAttribute('open','')};
+$('main-details').onclick=()=>show('details');$('event-center').onclick=()=>api.startOffice();$('sound-settings').onclick=()=>show('sound');$('settings').onclick=()=>show('settings');$('stats').onclick=()=>show('calendar');$('stats-ai').onclick=()=>{show('ai');$('ai-form').querySelector('details')?.setAttribute('open','')};
 function row(parent,label,control){const wrap=el('label','setting-row'),text=el('span','',label);wrap.append(text,control);parent.append(wrap);return wrap}
 function input(type,value,onChange){const n=el('input');n.type=type;if(type==='checkbox')n.checked=value;else n.value=value;n.oninput=()=>onChange(type==='checkbox'?n.checked:n.value);return n}
 function heading(parent,text){parent.append(el('h2','section-title',text))}
