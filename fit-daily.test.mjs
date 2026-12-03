@@ -1,0 +1,5 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {fitPeriodHeights,tickStep} from './fit-layout.mjs';import {adviceDue,ADVICE_INTERVAL} from './daily-advice.mjs';
+const p=[{start:0,end:6},{start:6,end:8},{start:8,end:15},{start:15,end:22},{start:22,end:24}];
+test('expanded periods always share exactly the available viewport height',()=>{for(const total of [180,320,480,720])for(const index of [-1,0,2,4])for(const wanted of [0,200,2000]){const h=fitPeriodHeights(total,p,index,wanted);assert.ok(h.every(n=>n>=0));assert.ok(Math.abs(h.reduce((a,b)=>a+b,0)-total)<.001);if(index>=0)assert.ok(h[index]<=total);}});
+test('expanded time ranges gain finer divisions and compressed ranges lose labels',()=>{assert.ok(tickStep(7,400)<tickStep(7,30));assert.ok(tickStep(2,200)<1)});
+test('daily advice is due on first use and after 24 hours, never on every opening',()=>{assert.equal(adviceDue(null,100),true);assert.equal(adviceDue({checkedAt:100},100+ADVICE_INTERVAL-1),false);assert.equal(adviceDue({checkedAt:100},100+ADVICE_INTERVAL),true)});

@@ -1,4 +1,4 @@
-import {defaultModes} from './routines.mjs?v=6.12.0';
+import {defaultModes} from './routines.mjs?v=6.13.0';
 export function deskDefaults(state,fresh=false){if(!fresh)return state;return {...state,interval:60,standMinutes:60,poseMinutes:60,routineModes:defaultModes().map(mode=>({...mode,enabled:mode.kind==='work'}))}}
 export function halfDayProgress(now=Date.now()){const d=new Date(now),hours=d.getHours()+d.getMinutes()/60+d.getSeconds()/3600;return {morning:Math.max(0,Math.min(1,hours/12)),evening:Math.max(0,Math.min(1,(hours-12)/12)),active:hours<12?'morning':'evening'}}
 export function drawDeskRings(doc,now=Date.now()){const p=halfDayProgress(now);for(const [id,half]of [['work-readout','morning'],['event-center','evening']]){const node=doc.getElementById(id);node.style.setProperty('--half-progress',(p[half]*360)+'deg');node.classList.toggle('active-half',p.active===half)}}
