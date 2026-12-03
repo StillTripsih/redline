@@ -1,4 +1,4 @@
-import {dayZones} from './day-dials.mjs?v=6.13.1';
+import {dayZones} from './day-dials.mjs?v=6.14.0';
 export const isUnknown=e=>e.autoSkipped===true||e.observation==='unknown';
 export const isMovement=e=>e.officeRoutine||['workout','walk'].includes(e.type)||e.healthId==='move'||e.reason==='move';
 export function mergeSpans(spans){const out=[];for(const [a,b]of spans.filter(([a,b])=>Number.isFinite(a)&&Number.isFinite(b)&&b>a).sort((a,b)=>a[0]-b[0])){const last=out.at(-1);if(last&&a<=last[1])last[1]=Math.max(last[1],b);else out.push([a,b])}return out}

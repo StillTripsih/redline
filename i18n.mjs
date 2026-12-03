@@ -1,4 +1,4 @@
-import {rows,helpRows,extraRows,deskRows,lineRows,exerciseRows,approvedRows,mobilityRows,coverageRows,mobilityActionRows,controlsRows,reminderControlRows,referenceRows,sharedStyleRows,contextRows,fitRows} from './translations.mjs?v=6.13.1';
+import {rows,helpRows,extraRows,deskRows,lineRows,exerciseRows,approvedRows,mobilityRows,coverageRows,mobilityActionRows,controlsRows,reminderControlRows,referenceRows,sharedStyleRows,contextRows,fitRows} from './translations.mjs?v=6.14.0';
 export const LANGUAGES=[['ru','Русский','ru-RU'],['uk','Українська','uk-UA'],['th','ไทย','th-TH'],['de','Deutsch','de-DE']];
 export const SHARE_URL='https://stilltripsih.github.io/redline/';
 const KEY='redline_language';

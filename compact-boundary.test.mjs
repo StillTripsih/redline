@@ -1,0 +1,2 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {axisAvailable,fitPeriodHeights} from './fit-layout.mjs';
+test('the day axis excludes hero, padding and an eight-pixel safe lower edge',()=>{const available=axisAvailable(700,150,10,20,0);assert.equal(available,512);assert.equal(axisAvailable(20,30,10,10),0);const p=[{start:0,end:6},{start:6,end:8},{start:8,end:15},{start:15,end:22},{start:22,end:24}];const h=fitPeriodHeights(available,p,2,300);assert.ok(h.reduce((a,b)=>a+b,0)+150+10+20+8<=700.001);});

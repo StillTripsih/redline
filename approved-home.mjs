@@ -1,6 +1,6 @@
-import {mobilityCoverage} from './mobility.mjs?v=6.13.1';
-import {linePlan} from './day-line.mjs?v=6.13.1';
-import {translate,getLocale} from './i18n.mjs?v=6.13.1';
+import {mobilityCoverage} from './mobility.mjs?v=6.14.0';
+import {linePlan} from './day-line.mjs?v=6.14.0';
+import {translate,getLocale} from './i18n.mjs?v=6.14.0';
 export function approvedTheme(s){const t=s.theme;if(!t||t.accent?.toLowerCase()==='#ff3545'&&t.background?.toLowerCase()==='#09090b')return {...s,theme:{...t,accent:'#ff453a',background:'#0a0a0b'}};return s}
 export function movementReadout(ms){const sec=Math.max(0,Math.ceil(ms/1000));return sec<3600?{main:String(Math.floor(sec/60)).padStart(2,'0'),seconds:':'+String(sec%60).padStart(2,'0')}:{main:Math.floor(sec/3600)+':'+String(Math.floor(sec/60)%60).padStart(2,'0'),seconds:':'+String(sec%60).padStart(2,'0')}}
 export function stepCaption(index,total,locale=getLocale()){const language=locale.slice(0,2);return ({ru:()=>index+' из '+total,uk:()=>index+' з '+total,th:()=>index+' จาก '+total,de:()=>index+' von '+total}[language]||(()=>index+' / '+total))()}

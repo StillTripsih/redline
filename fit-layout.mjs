@@ -1,2 +1,4 @@
 export function fitPeriodHeights(total,periods,expanded=-1,preferred=0){total=Math.max(0,total);const n=periods.length;if(!n)return [];const floor=Math.min(30,total/n),base=periods.map(p=>Math.max(0,p.end-p.start));let out=Array(n).fill(floor),budget=total-floor*n;if(expanded>=0&&expanded<n){const extra=Math.max(0,Math.min(budget,preferred-floor));out[expanded]+=extra;budget-=extra}const weight=base.reduce((a,b,i)=>a+(i===expanded?0:b),0)||1;for(let i=0;i<n;i++)if(i!==expanded||expanded<0)out[i]+=budget*base[i]/weight;const diff=total-out.reduce((a,b)=>a+b,0);out[out.length-1]+=diff;return out}
 export function tickStep(hours,pixels){for(const step of [1/6,.25,.5,1,2,3,6,12,24])if(pixels/(hours/step)>=18)return step;return 24}
+
+export function axisAvailable(bodyHeight,heroHeight,paddingTop=0,paddingBottom=0,gap=0){return Math.max(0,bodyHeight-heroHeight-paddingTop-paddingBottom-gap-8)}
