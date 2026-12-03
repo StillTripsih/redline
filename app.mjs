@@ -1,18 +1,18 @@
-import {drawDayLine} from './day-line.mjs?v=6.4.0';
-import {deskDefaults} from './desk-home.mjs?v=6.4.0';
-import {mountLocalization} from './i18n.mjs?v=6.4.0';
-import {getLocale} from './i18n.mjs?v=6.4.0';
-import {dayPlan,nextPause,nextPeriod,planStatus} from './planner.mjs?v=6.4.0';
-import {syncHabitReminders,ringingHabit,actOnHabit,acknowledgeStartedHabit,createHabitBell} from './reminders.mjs?v=6.4.0';
-import {OFFICE_STEPS,officeStep,exerciseSvg} from './office.mjs?v=6.4.0';
-import {initModes,routinePlan,beginRoutine,globalEventAlarms,beginOfficeWorkout,upcomingTasks,dayMilestone} from './routines.mjs?v=6.4.0';
-import {createSoundEngine,endSoundId,eventAlarmUrl} from './audio.mjs?v=6.4.0';
-import {healthOptions,healthPlan,beginHealth,healthAlarms,nextEvent} from './health.mjs?v=6.4.0';
-import {drawDayDials,ringReadout,updateRingPosition,windowEvents,centerClockLabel,scheduleDraft,applyScheduleEdit,scheduleLegend,dayZones} from './day-dials.mjs?v=6.4.0';
-import {breakOptions,soundOptions,applySoundDefaults} from './settings.mjs?v=6.4.0';
-import {dialClock} from './statistics.mjs?v=6.4.0';
-import {mountPanels} from './panels.mjs?v=6.4.0';
-import {STORAGE_KEY,DEFAULTS,REASONS,decode,schedule,hoursMinutes,stopwatch,countdown,begin,beginQuick,finish,alarmEvents,validTime,day,beginGoal,goalElapsed,pauseGoal,resetGoal,lapGoal,pauseTimer,timerId,timers,changeTimer,allAlarmEvents} from './core.mjs?v=6.4.0';
+import {drawDayLine} from './day-line.mjs?v=6.5.0';
+import {deskDefaults} from './desk-home.mjs?v=6.5.0';
+import {mountLocalization} from './i18n.mjs?v=6.5.0';
+import {getLocale} from './i18n.mjs?v=6.5.0';
+import {dayPlan,nextPause,nextPeriod,planStatus} from './planner.mjs?v=6.5.0';
+import {syncHabitReminders,ringingHabit,actOnHabit,acknowledgeStartedHabit,createHabitBell} from './reminders.mjs?v=6.5.0';
+import {OFFICE_STEPS,officeStep,exerciseSvg} from './office.mjs?v=6.5.0';
+import {initModes,routinePlan,beginRoutine,globalEventAlarms,beginOfficeWorkout,upcomingTasks,dayMilestone} from './routines.mjs?v=6.5.0';
+import {createSoundEngine,endSoundId,eventAlarmUrl} from './audio.mjs?v=6.5.0';
+import {healthOptions,healthPlan,beginHealth,healthAlarms,nextEvent} from './health.mjs?v=6.5.0';
+import {drawDayDials,ringReadout,updateRingPosition,windowEvents,centerClockLabel,scheduleDraft,applyScheduleEdit,scheduleLegend,dayZones} from './day-dials.mjs?v=6.5.0';
+import {breakOptions,soundOptions,applySoundDefaults} from './settings.mjs?v=6.5.0';
+import {dialClock} from './statistics.mjs?v=6.5.0';
+import {mountPanels} from './panels.mjs?v=6.5.0';
+import {STORAGE_KEY,DEFAULTS,REASONS,decode,schedule,hoursMinutes,stopwatch,countdown,begin,beginQuick,finish,alarmEvents,validTime,day,beginGoal,goalElapsed,pauseGoal,resetGoal,lapGoal,pauseTimer,timerId,timers,changeTimer,allAlarmEvents} from './core.mjs?v=6.5.0';
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
 const paths={stretch:'M16 3a2 2 0 1 1-4 0 2 2 0 0 1 4 0M12 7l-3 7-3 7M9 14l7 1 2 6M12 7l5 4 3-1M12 7l1-3 6-2',case:'M3 7h18v14H3zM8 7V3h8v4M3 12l9 4 9-4M10 14v4h4v-4',sand:'M6 2h12M6 22h12M7 2v5l5 5-5 5v5M17 2v5l-5 5 5 5v5',pause:'M8 5v14M16 5v14',workout:'M3 8v8M6 6v12M18 6v12M21 8v8M6 12h12',walk:'M13 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4M11 8l-3 5H4M11 8l4 4h5M12 12l-3 9M14 14l4 7M11 8l3-1',think:'M9 3C5 2 3 7 5 10c-4 4 0 9 4 8v3M15 3c4-1 6 4 4 7 4 4 0 9-4 8v3M12 3v18M8 8l4 2 4-2M7 15l5-2 5 2',toilet:'M8 3h8v7H8zM6 10h13v3a6 6 0 0 1-6 6H9l-2 3h9M6 7H4v6h3',water:'M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13M9 15a3 3 0 0 0 3 3',tea:'M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h2a3 3 0 0 1 0 6h-2M7 3v2M12 2v3M3 22h16',rest:'M3 6v15M3 16h18v5M3 10h5v6M8 12h10a3 3 0 0 1 3 3v1',call:'M5 3l4 4-2 3a14 14 0 0 0 7 7l3-2 4 4-2 3C9 22 2 15 2 5z',sound:'M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14'};
 paths.eyes='M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0';
@@ -98,7 +98,7 @@ function renderSelectedWindow(){const now=Date.now(),box=$('event-selection'),pl
 function scrollToNow(){const box=$('event-selection'),row=box.querySelector('.current-hour');if(row)box.scrollTop=Math.max(0,row.offsetTop-box.offsetTop-20)}
 $('jump-now').onclick=scrollToNow;$('jump-start').onclick=()=>{$('event-selection').scrollTop=0};
 
-function renderExerciseGuide(run){const box=$('exercise-guide'),active=!!run?.officeRoutine;box.hidden=!active;$('session-overlay').classList.toggle('has-exercise',active);if(!active){box.replaceChildren();delete box.dataset.step;return}const step=officeStep(goalElapsed(run)/1000);if(box.dataset.step!==step.id||!box.querySelector('.exercise-next')){box.replaceChildren();const figure=document.createElement('div');figure.innerHTML=exerciseSvg(step.id);const info=document.createElement('div'),title=document.createElement('strong'),text=document.createElement('p'),time=document.createElement('small');title.textContent=(step.index+1)+'/4 · '+step.title;text.textContent=step.instruction;time.className='exercise-next';info.append(title,text,time);box.append(figure,info);box.dataset.step=step.id}box.querySelector('.exercise-next').textContent=step.remaining>0?'Следующее через '+step.remaining+' с':'Разминка завершена'}
+function renderExerciseGuide(run){const box=$('exercise-guide'),active=!!run?.officeRoutine;box.hidden=!active;$('session-overlay').classList.toggle('has-exercise',active);if(!active){box.replaceChildren();delete box.dataset.step;return}const step=officeStep(goalElapsed(run)/1000);if(box.dataset.step!==step.id||!box.querySelector('.exercise-next')){box.replaceChildren();const figure=document.createElement('div');figure.innerHTML=exerciseSvg(step.id);const info=document.createElement('div'),title=document.createElement('strong'),text=document.createElement('p'),time=document.createElement('small');title.textContent=(step.index+1)+'/'+OFFICE_STEPS.length+' · '+step.title;text.textContent=step.instruction;time.className='exercise-next';info.append(title,text,time);box.append(figure,info);box.dataset.step=step.id}box.querySelector('.exercise-next').textContent=step.remaining>0?'Следующее через '+step.remaining+' с':'Разминка завершена'}
 
 function renderHabitAlert(){const queue=s.habitQueue||[],ringing=ringingHabit(s),alert=ringing||queue.find(a=>a.id===habitPanelId)||null,box=$('habit-alert'),opening=box.hidden;habitBell.set(ringing?.id||null);$('habit-badge').hidden=!queue.length;$('habit-badge').textContent='Напоминания · '+queue.length;box.hidden=!alert;if(!alert){box.dataset.alert='';for(const page of document.querySelectorAll('.app'))page.inert=page.id==='main-page'&&!$('session-overlay').hidden;$('session-overlay').inert=false;if(document.activeElement?.closest?.('#habit-alert')){const target=habitPreviousFocus?.isConnected&&!habitPreviousFocus.closest('[inert]')?habitPreviousFocus:document.querySelector('.app:not([hidden]) button');target?.focus()}return}if(opening)habitPreviousFocus=document.activeElement;habitPanelId=alert.id;for(const page of document.querySelectorAll('.app'))page.inert=true;$('session-overlay').inert=true;if(box.dataset.alert!==alert.id){box.dataset.alert=alert.id;$('habit-alert-title').textContent=alert.event.label;$('habit-alert-time').textContent=(alert.status==='snoozed'?'Отложено до ':'Запланировано на ')+clock(alert.due);$('habit-alert-picture').innerHTML=alert.event.officeRoutine?exerciseSvg('neck'):'';$('habit-alert-error').textContent=''}$('habit-alert-count').textContent='Привычки · '+queue.length+' напоминаний';$('habit-start').hidden=alert.event.durationSeconds<=0||alert.event.kind==='medicine';if(opening)$('habit-start').hidden?$('habit-done').focus():$('habit-start').focus()}
 function handleHabit(action){const alert=(s.habitQueue||[]).find(a=>a.id===habitPanelId);if(!alert||!writable())return;try{const previous=s.active?.id;s=actOnHabit(s,alert.id,action);habitBell.stop();habitPanelId=null;if(s.active&&s.active.id!==previous){focusTimerId=timerId(s.active);sessionMinimized=false}save();render()}catch(e){$('habit-alert-error').textContent=e.message}}
@@ -109,4 +109,4 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js',{scop
 
 mountLocalization();
 
-$('home-timer').innerHTML=icon('timer')+'<small>Таймер</small>';$('home-stopwatch').innerHTML=icon('stopwatch')+'<small>Секундомер</small>';$('main-details').querySelector('span').innerHTML=icon('stats');$('home-timer').onclick=()=>$('custom-timer').click();$('home-stopwatch').onclick=()=>$('custom-stopwatch').click();
+$('home-timer').innerHTML=icon('timer')+'<small>Таймер</small>';$('home-exercises').querySelector('span').innerHTML=icon('stretch');$('main-details').querySelector('span').innerHTML=icon('stats');$('home-timer').onclick=()=>$('custom-timer').click();
