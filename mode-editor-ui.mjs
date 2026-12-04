@@ -1,4 +1,4 @@
-import {refIcon} from './reference-home.mjs?v=6.21.0';
+import {refIcon} from './reference-home.mjs?v=6.21.1';
 export function polishModeEditor(detail){
  detail.classList.add('minimal-mode-editor');const fields=[...detail.querySelectorAll('.connection-field')];
  const title=fields.find(f=>f.querySelector('input[type=text]')),about=fields.find(f=>f.querySelector('textarea'));

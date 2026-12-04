@@ -1,24 +1,24 @@
-import {mountAppSurfaces} from './app-surfaces.mjs?v=6.21.0';
-import {mountDailyAdvice} from './daily-advice.mjs?v=6.21.0';
-import {mountPeriodEditor} from './period-editor.mjs?v=6.21.0';
-import {mountReferenceHome,drawReferenceHome} from './reference-home.mjs?v=6.21.0';
-import {snoozeTotal} from './snooze.mjs?v=6.21.0';
-import {drawRollingDay,protectDoubleTap} from './rolling-day.mjs?v=6.21.0';
-import {approvedTheme,movementReadout,stepCaption} from './approved-home.mjs?v=6.21.0';
-import {deskDefaults} from './desk-home.mjs?v=6.21.0';
-import {mountLocalization} from './i18n.mjs?v=6.21.0';
-import {getLocale} from './i18n.mjs?v=6.21.0';
-import {dayPlan,nextPause,nextPeriod,planStatus} from './planner.mjs?v=6.21.0';
-import {syncHabitReminders,ringingHabit,actOnHabit,acknowledgeStartedHabit,createHabitBell} from './reminders.mjs?v=6.21.0';
-import {OFFICE_STEPS,officeStep,exerciseSvg,officeSteps} from './office.mjs?v=6.21.0';
-import {initModes,routinePlan,beginRoutine,globalEventAlarms,beginOfficeWorkout,upcomingTasks,dayMilestone} from './routines.mjs?v=6.21.0';
-import {createSoundEngine,endSoundId,eventAlarmUrl} from './audio.mjs?v=6.21.0';
-import {healthOptions,healthPlan,beginHealth,healthAlarms,nextEvent} from './health.mjs?v=6.21.0';
-import {drawDayDials,ringReadout,updateRingPosition,windowEvents,centerClockLabel,scheduleDraft,applyScheduleEdit,scheduleLegend,dayZones} from './day-dials.mjs?v=6.21.0';
-import {breakOptions,soundOptions,applySoundDefaults} from './settings.mjs?v=6.21.0';
-import {dialClock} from './statistics.mjs?v=6.21.0';
-import {mountPanels} from './panels.mjs?v=6.21.0';
-import {STORAGE_KEY,DEFAULTS,REASONS,decode,schedule,hoursMinutes,stopwatch,countdown,begin,beginQuick,finish,alarmEvents,validTime,day,beginGoal,goalElapsed,pauseGoal,resetGoal,lapGoal,pauseTimer,timerId,timers,changeTimer,allAlarmEvents} from './core.mjs?v=6.21.0';
+import {mountAppSurfaces} from './app-surfaces.mjs?v=6.21.1';
+import {mountDailyAdvice} from './daily-advice.mjs?v=6.21.1';
+import {mountPeriodEditor} from './period-editor.mjs?v=6.21.1';
+import {mountReferenceHome,drawReferenceHome} from './reference-home.mjs?v=6.21.1';
+import {snoozeTotal} from './snooze.mjs?v=6.21.1';
+import {drawRollingDay,protectDoubleTap} from './rolling-day.mjs?v=6.21.1';
+import {approvedTheme,movementReadout,stepCaption} from './approved-home.mjs?v=6.21.1';
+import {deskDefaults} from './desk-home.mjs?v=6.21.1';
+import {mountLocalization} from './i18n.mjs?v=6.21.1';
+import {getLocale} from './i18n.mjs?v=6.21.1';
+import {dayPlan,nextPause,nextPeriod,planStatus} from './planner.mjs?v=6.21.1';
+import {syncHabitReminders,ringingHabit,actOnHabit,acknowledgeStartedHabit,createHabitBell} from './reminders.mjs?v=6.21.1';
+import {OFFICE_STEPS,officeStep,exerciseSvg,officeSteps} from './office.mjs?v=6.21.1';
+import {initModes,routinePlan,beginRoutine,globalEventAlarms,beginOfficeWorkout,upcomingTasks,dayMilestone} from './routines.mjs?v=6.21.1';
+import {createSoundEngine,endSoundId,eventAlarmUrl} from './audio.mjs?v=6.21.1';
+import {healthOptions,healthPlan,beginHealth,healthAlarms,nextEvent} from './health.mjs?v=6.21.1';
+import {drawDayDials,ringReadout,updateRingPosition,windowEvents,centerClockLabel,scheduleDraft,applyScheduleEdit,scheduleLegend,dayZones} from './day-dials.mjs?v=6.21.1';
+import {breakOptions,soundOptions,applySoundDefaults} from './settings.mjs?v=6.21.1';
+import {dialClock} from './statistics.mjs?v=6.21.1';
+import {mountPanels} from './panels.mjs?v=6.21.1';
+import {STORAGE_KEY,DEFAULTS,REASONS,decode,schedule,hoursMinutes,stopwatch,countdown,begin,beginQuick,finish,alarmEvents,validTime,day,beginGoal,goalElapsed,pauseGoal,resetGoal,lapGoal,pauseTimer,timerId,timers,changeTimer,allAlarmEvents} from './core.mjs?v=6.21.1';
 let exerciseView=null,exerciseRun=null,exerciseAuto=null;
 const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,'0');
 const paths={stretch:'M16 3a2 2 0 1 1-4 0 2 2 0 0 1 4 0M12 7l-3 7-3 7M9 14l7 1 2 6M12 7l5 4 3-1M12 7l1-3 6-2',case:'M3 7h18v14H3zM8 7V3h8v4M3 12l9 4 9-4M10 14v4h4v-4',sand:'M6 2h12M6 22h12M7 2v5l5 5-5 5v5M17 2v5l-5 5 5 5v5',pause:'M8 5v14M16 5v14',workout:'M3 8v8M6 6v12M18 6v12M21 8v8M6 12h12',walk:'M13 5a2 2 0 1 0 0-4 2 2 0 0 0 0 4M11 8l-3 5H4M11 8l4 4h5M12 12l-3 9M14 14l4 7M11 8l3-1',think:'M9 3C5 2 3 7 5 10c-4 4 0 9 4 8v3M15 3c4-1 6 4 4 7 4 4 0 9-4 8v3M12 3v18M8 8l4 2 4-2M7 15l5-2 5 2',toilet:'M8 3h8v7H8zM6 10h13v3a6 6 0 0 1-6 6H9l-2 3h9M6 7H4v6h3',water:'M12 2C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-13M9 15a3 3 0 0 0 3 3',tea:'M4 8h13v7a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5zM17 9h2a3 3 0 0 1 0 6h-2M7 3v2M12 2v3M3 22h16',rest:'M3 6v15M3 16h18v5M3 10h5v6M8 12h10a3 3 0 0 1 3 3v1',call:'M5 3l4 4-2 3a14 14 0 0 0 7 7l3-2 4 4-2 3C9 22 2 15 2 5z',sound:'M3 9h4l5-4v14l-5-4H3zM16 8a6 6 0 0 1 0 8M19 5a10 10 0 0 1 0 14'};
@@ -60,7 +60,7 @@ $('pause').onclick=()=>{if(writable())openModal('break-modal')};$('workout').onc
 function drawReasons(){$('reasons').replaceChildren();const options=breakOptions(s).map(option=>({...option}));if(!options.some(b=>b.id==='eyes')&&healthOptions(s).find(r=>r.id==='eyes').enabled)options.push({id:'eyes',label:'Отдых для глаз',enabled:true});for(const option of options.filter(b=>b.enabled)){const b=document.createElement('button');b.className='reason';b.setAttribute('aria-label',option.label);b.innerHTML='<span>'+icon(paths[option.id]?option.id:'think')+'</span>';b.append(document.createTextNode(option.label));b.onclick=()=>start('break',option.id);$('reasons').append(b)}}drawReasons();
 function updateSoundButton(){const muted=!soundOptions(s).enabled;$('sound').innerHTML=icon('sound')+(muted?'<span class="sound-slash" aria-hidden="true"></span>':'');$('sound').classList.toggle('is-muted',muted);$('sound').setAttribute('aria-pressed',String(!muted));$('sound').setAttribute('aria-label',muted?'Включить звуки':'Отключить звуки')}
 $('sound').onclick=()=>{if(!writable())return;const enabled=!soundOptions(s).enabled;s.sound=enabled;s.soundSettings={...soundOptions(s),enabled};save();if(!enabled)audioEngine.cancelEnd();render();toast(enabled?'Звук включён':'Звук выключен')};
-$('reload').onclick=()=>{if(!bad&&!save())return;document.body.classList.add('is-updating');$('reload').setAttribute('aria-busy','true');$('reload').disabled=true;const url=new URL(location.href);url.searchParams.set('refresh',Date.now());location.replace(url.href)};
+$('reload').onclick=()=>{if(!bad&&!save())return;document.body.classList.add('is-updating');$('reload').setAttribute('aria-busy','true');$('reload').disabled=true;const url=new URL(location.href);url.searchParams.set('refresh',Date.now());requestAnimationFrame(()=>requestAnimationFrame(()=>location.replace(url.href)))};
 let draftHours,editing='start',wheelTimer,scheduleKind='work';
 function updateTabs(){$('start-tab').innerHTML='<small>Начало</small>'+draftHours.start;$('end-tab').innerHTML='<small>Конец</small>'+draftHours.end;$('start-tab').setAttribute('aria-pressed',String(editing==='start'));$('end-tab').setAttribute('aria-pressed',String(editing==='end'))}
 function selectWheel(wheel,index){for(const item of wheel.children)item.setAttribute('aria-selected',String(+item.dataset.value===index))}

@@ -1,6 +1,6 @@
-import {ui620Rows} from './ui-copy.mjs?v=6.21.0';
-import {english} from './english.mjs?v=6.21.0';
-import {rows,helpRows,extraRows,deskRows,lineRows,exerciseRows,approvedRows,mobilityRows,coverageRows,mobilityActionRows,controlsRows,reminderControlRows,referenceRows,sharedStyleRows,contextRows,fitRows,languageRows,stableRows,trainingRows,menuRows} from './translations.mjs?v=6.21.0';
+import {ui620Rows} from './ui-copy.mjs?v=6.21.1';
+import {english} from './english.mjs?v=6.21.1';
+import {rows,helpRows,extraRows,deskRows,lineRows,exerciseRows,approvedRows,mobilityRows,coverageRows,mobilityActionRows,controlsRows,reminderControlRows,referenceRows,sharedStyleRows,contextRows,fitRows,languageRows,stableRows,trainingRows,menuRows} from './translations.mjs?v=6.21.1';
 export const LANGUAGES=[['en','English','en-US'],['ru','Русский','ru-RU'],['uk','Українська','uk-UA'],['th','ไทย','th-TH'],['de','Deutsch','de-DE']];
 export const SHARE_URL='https://stilltripsih.github.io/redline/';
 const KEY='redline_language';

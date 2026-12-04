@@ -1,4 +1,4 @@
-import {modeTemplate,validateModes} from './routines.mjs?v=6.21.0';
+import {modeTemplate,validateModes} from './routines.mjs?v=6.21.1';
 export const LIFESTYLE_PRESETS=[
  ['desk','Работа за компьютером','Спина, плечи и шея: единый комплекс движений для перерыва в сидячей работе.','work','work'],
  ['neck','Шея и плечи','Мягкая разминка шеи и плеч. Можно выбрать движения и время.','work','work'],
