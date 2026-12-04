@@ -1,7 +1,7 @@
-import {askAi,getConnection} from './ai.mjs?v=6.20.0';
-import {validateModes} from './routines.mjs?v=6.20.0';
-import {mountVoiceInput} from './mode-composer.mjs?v=6.20.0';
-import {day} from './core.mjs?v=6.20.0';
+import {askAi,getConnection} from './ai.mjs?v=6.21.0';
+import {validateModes} from './routines.mjs?v=6.21.0';
+import {mountVoiceInput} from './mode-composer.mjs?v=6.21.0';
+import {day} from './core.mjs?v=6.21.0';
 export function isolatedTrainingProposal(state,id,changes){
  const source=(state.routineModes||[]).find(m=>m.id===id);if(!source)throw Error('Режим не найден');if(source.kind==='medicine')throw Error('Лекарства настраиваются по назначению вручную');
  const proposed=changes?.routineModes?.find(m=>m.id===id);if(!proposed)throw Error('AI не вернул расписание этого режима. Уточните описание.');

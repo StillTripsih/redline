@@ -1,6 +1,6 @@
-import {dayZones} from './day-dials.mjs?v=6.20.0';
-import {modeTemplate,prepareTemplate,validateModes,routinePlan} from './routines.mjs?v=6.20.0';
-import {refIcon} from './reference-home.mjs?v=6.20.0';
+import {dayZones} from './day-dials.mjs?v=6.21.0';
+import {modeTemplate,prepareTemplate,validateModes,routinePlan} from './routines.mjs?v=6.21.0';
+import {refIcon} from './reference-home.mjs?v=6.21.0';
 const node=(tag,cls,text)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(text)n.textContent=text;return n};
 const hours=(a,b)=>{const m=s=>+s.slice(0,2)*60+ +s.slice(3);return ((m(b)-m(a)+1440)%1440)/60};
 export function mountDaySettings(state,draft,box,{save,show,openMode}){

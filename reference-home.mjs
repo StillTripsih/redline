@@ -1,8 +1,8 @@
-import {fitPeriodHeights,fitWithNext,tickStep,axisAvailable} from './fit-layout.mjs?v=6.20.0';
-import {officeAllowed} from './office-policy.mjs?v=6.20.0';
-import {dayZones} from './day-dials.mjs?v=6.20.0';
-import {dayPlan} from './planner.mjs?v=6.20.0';
-import {getLocale,translate} from './i18n.mjs?v=6.20.0';
+import {fitPeriodHeights,fitWithNext,tickStep,axisAvailable} from './fit-layout.mjs?v=6.21.0';
+import {officeAllowed} from './office-policy.mjs?v=6.21.0';
+import {dayZones} from './day-dials.mjs?v=6.21.0';
+import {dayPlan} from './planner.mjs?v=6.21.0';
+import {getLocale,translate} from './i18n.mjs?v=6.21.0';
 export const referenceIcons={sleep:'<path d="M3 18v-9m0 6h18v5m0-5V9h-9v6M6 9h3v3H6zM3 18h18"/>',awake:'<path d="M4 20C4 8 10 4 21 3c-1 12-6 17-14 13m-3 4L16 9"/>',work:'<path d="M5 4h14v13H5zM2 20h20M3 17h18"/>',stretch:'<circle cx="13" cy="4" r="2"/><path d="m11 8-4 5-4 8m8-13 5 4 3-2M9 12l6 2 3 7M11 8l1-2 5-3"/>',timer:'<circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v4m0 4v5m7-10 2 2"/>',calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6m10-6v6M3 11h18"/>',spark:'<path d="m12 2 3 7 7 3-7 3-3 7-3-7-7-3 7-3z"/>',settings:'<path d="m9 3 1-2h4l1 2 3 2 2 1 2 4-2 2v3l1 2-3 3-2-1-3 1-2 2-4-1-1-3-2-2-3-1v-4l2-1 1-3 1-3z"/><circle cx="12" cy="12" r="3"/>',mute:'<path d="M9 18H4l2-4V9a6 6 0 0 1 10-4m2 5v4l2 4h-5M10 21h4M2 2l20 20"/>',clock:'<circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/>',cancel:'<path d="m5 5 14 14M19 5 5 19"/>',flag:'<path d="M5 22V3c6-5 8 5 15 0v10c-7 5-9-5-15 0"/>'};
 referenceIcons.muscle='<path d="M3 15c3 1 4-1 5-5l2-5 4 1 1 3-3 1-1-2-1 5c5-3 10-1 11 3-2 5-11 7-16 2z"/>';referenceIcons.home='<path d="m3 11 9-8 9 8v10h-6v-7H9v7H3z"/>';referenceIcons.chart='<path d="M4 20V11m5 9V7m6 13V3m5 17V8"/>';referenceIcons.training='<path d="M3 8v8m3-10v12m12-12v12m3-10v8M6 12h12"/>';
 export const refIcon=kind=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(referenceIcons[kind]||referenceIcons.clock)+'</svg>';

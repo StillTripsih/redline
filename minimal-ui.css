@@ -75,3 +75,28 @@ body.training-running>.shared-navigation{visibility:hidden;pointer-events:none}
 .day-settings-weekdays button,.weekday-choices button{height:40px!important;min-height:40px!important;font-size:12px!important;padding:6px 2px!important}.has-exercise #exercise-guide[hidden]{display:none!important}
 
 .minimal-mode-editor .connection-field[hidden]{display:none!important}button:focus-visible,summary:focus-visible{outline:2px solid #f18c95;outline-offset:3px}
+
+/* 6.21: final component rules outrank legacy sheets. */
+body.has-shared-navigation #goal-modal .clock-brand-header,body.has-shared-navigation #goal-modal .sheet-heading{display:none!important}
+body.has-shared-navigation #goal-modal .goal-sheet{grid-template-rows:46px minmax(100px,20dvh) minmax(100px,1fr) 64px!important;padding-top:max(20px,env(safe-area-inset-top))!important;gap:18px!important}
+body.has-shared-navigation #goal-modal .goal-mode-tabs{grid-row:1!important}
+body.has-shared-navigation #goal-modal .goal-edit-row{grid-row:2!important}
+body.has-shared-navigation #goal-modal .goal-presets,body.has-shared-navigation #goal-modal .goal-wheels{grid-row:3!important}
+body.has-shared-navigation #goal-modal .goal-footer{grid-row:4!important;height:64px!important;justify-content:center!important}
+body.has-shared-navigation #goal-modal .goal-stopwatch-controls{grid-row:3!important;height:64px!important;grid-template-columns:56px minmax(0,280px) 56px!important;justify-content:center!important}
+body.has-shared-navigation #goal-modal .goal-stopwatch-laps{grid-row:3/5!important;margin-top:88px!important;max-height:calc(100% - 88px)!important}
+body.has-shared-navigation #goal-modal .goal-countdown-controls{grid-row:3/5!important}
+body.has-shared-navigation #goal-modal #start-goal,body.has-shared-navigation #goal-modal #goal-live-toggle{width:min(280px,50vw)!important;min-height:64px!important;height:64px!important;margin-inline:auto!important;padding:12px 24px!important;font-size:30px!important;border:0!important;border-radius:40px!important;background:linear-gradient(120deg,#ff4048,#e12d38)!important}
+body.has-shared-navigation #goal-modal .goal-stopwatch-controls>button{height:64px!important;min-height:64px!important}
+body.has-shared-navigation #session-overlay.has-exercise{justify-content:flex-start!important;gap:12px!important}
+body.has-shared-navigation #session-overlay.has-exercise #minimize-session{display:none!important}
+body.has-shared-navigation #session-overlay.has-exercise #timer-controls{display:grid!important;position:static!important;grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:28px!important;justify-content:space-between!important;margin:0!important;padding:8px 0!important}
+body.has-shared-navigation #session-overlay.has-exercise #timer-controls>#cancel,body.has-shared-navigation #session-overlay.has-exercise #timer-controls>#exercise-pause,body.has-shared-navigation #session-overlay.has-exercise #timer-controls>#finish{position:static!important;inset:auto!important;display:flex!important;align-items:center;justify-content:center;width:100%!important;height:56px!important;min-height:56px!important;padding:8px!important;border:0!important;border-radius:0!important;background:none!important;box-shadow:none!important;color:#eee!important;font-size:35px!important}
+body.has-shared-navigation #session-overlay.has-exercise #exercise-guide{max-height:none!important;min-height:0!important;padding:0!important;background:none!important;box-shadow:none!important;border:0!important;flex:1!important}
+body.has-shared-navigation #session-overlay.has-exercise #exercise-guide strong,body.has-shared-navigation #session-overlay.has-exercise .exercise-next{display:block!important}
+body.has-shared-navigation #session-overlay.has-exercise #time{font-size:60px!important;letter-spacing:-2px!important}body.has-shared-navigation #session-overlay.has-exercise #seconds{font-size:26px!important;letter-spacing:0!important}
+body.has-shared-navigation #session-overlay.has-exercise #session-controls-host{flex:none;margin-top:auto!important}
+body.has-shared-navigation #session-overlay.has-exercise .live-time{padding-bottom:12px!important}
+body.has-shared-navigation #mode-detail-page .weekday-choices>button,body.has-shared-navigation #day-plan-page .day-settings-weekdays>button{box-shadow:none!important;border:1px solid #ffffff0d!important;border-radius:9px!important;background:linear-gradient(125deg,#19171e,#111016)!important;height:40px!important;min-height:40px!important;text-align:center!important}
+body.has-shared-navigation #mode-detail-page .weekday-choices>button[aria-pressed=true],body.has-shared-navigation #day-plan-page .day-settings-weekdays>button[aria-pressed=true]{background:var(--control-selected)!important;border-color:#e54c5655!important;color:#fff!important}
+@media(max-height:650px){body.has-shared-navigation #goal-modal .goal-sheet{grid-template-rows:40px 90px minmax(80px,1fr) 56px!important;gap:10px!important}body.has-shared-navigation #goal-modal #start-goal,body.has-shared-navigation #goal-modal #goal-live-toggle{height:56px!important;min-height:56px!important}}
