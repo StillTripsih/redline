@@ -1,5 +1,6 @@
-import {english} from './english.mjs?v=6.19.0';
-import {rows,helpRows,extraRows,deskRows,lineRows,exerciseRows,approvedRows,mobilityRows,coverageRows,mobilityActionRows,controlsRows,reminderControlRows,referenceRows,sharedStyleRows,contextRows,fitRows,languageRows,stableRows,trainingRows,menuRows} from './translations.mjs?v=6.19.0';
+import {ui620Rows} from './ui-copy.mjs?v=6.20.0';
+import {english} from './english.mjs?v=6.20.0';
+import {rows,helpRows,extraRows,deskRows,lineRows,exerciseRows,approvedRows,mobilityRows,coverageRows,mobilityActionRows,controlsRows,reminderControlRows,referenceRows,sharedStyleRows,contextRows,fitRows,languageRows,stableRows,trainingRows,menuRows} from './translations.mjs?v=6.20.0';
 export const LANGUAGES=[['en','English','en-US'],['ru','Русский','ru-RU'],['uk','Українська','uk-UA'],['th','ไทย','th-TH'],['de','Deutsch','de-DE']];
 export const SHARE_URL='https://stilltripsih.github.io/redline/';
 const KEY='redline_language';
@@ -10,6 +11,7 @@ export const getLocale=()=>LANGUAGES.find(x=>x[0]===language)[2];
 export const responseLanguage=()=>({en:'English',ru:'Russian',uk:'Ukrainian',th:'Thai',de:'German'})[language];
 const catalog=new Map([...rows,...helpRows,...extraRows,...deskRows,...lineRows,...exerciseRows,...approvedRows,...mobilityRows,...coverageRows,...mobilityActionRows,...controlsRows,...reminderControlRows,...referenceRows,...sharedStyleRows,...contextRows,...fitRows,...languageRows,...stableRows,...trainingRows,...menuRows].map(r=>[r[0],[...r.slice(1),english[r[0]]]]));
 const escape=value=>value.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\$&');
+for(const row of ui620Rows)catalog.set(row[0],row.slice(1));
 const fragmentCatalog=new Map([...catalog].map(([key,values])=>[key.trim(),values.map(value=>value.trim())]));
 const fragments=[...fragmentCatalog.keys()].filter(x=>x.length>=2).sort((a,b)=>b.length-a.length);
 const pattern=new RegExp('(?<![\\p{L}])(?:'+fragments.map(escape).join('|')+')(?![\\p{L}])','gu');

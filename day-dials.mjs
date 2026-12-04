@@ -1,6 +1,7 @@
-import {validTime} from './core.mjs?v=6.19.0';
-import {routinePlan} from './routines.mjs?v=6.19.0';
-import {halfDay,healthPlan} from './health.mjs?v=6.19.0';
+import {overlayDayPeriods} from './custom-periods.mjs?v=6.20.0';
+import {validTime} from './core.mjs?v=6.20.0';
+import {routinePlan} from './routines.mjs?v=6.20.0';
+import {halfDay,healthPlan} from './health.mjs?v=6.20.0';
 const point=(f,r)=>({x:250+r*Math.sin(f*Math.PI*2),y:250-r*Math.cos(f*Math.PI*2)});
 const paths={water:'M12 3C9 8 6 11 6 15a6 6 0 0 0 12 0c0-4-3-7-6-12',eyes:'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12M15 12a3 3 0 1 1-6 0 3 3 0 0 1 6 0',move:'M3 8v8M6 6v12M18 6v12M21 8v8M6 12h12'};
 export function ringOrder(now){const active=new Date(now).getHours()<12?0:1;return {outer:active,inner:1-active}}
@@ -22,7 +23,7 @@ export function spiralMark(hour,length){const p=spiralPoint(hour),a=spiralPoint(
 export function updateRingPosition(now){const hand=document.getElementById('ring-now-hand');if(!hand)return;const p=spiralMark(hourOf(now),52);for(const attr of ['x1','y1','x2','y2'])hand.setAttribute(attr,p[attr])}
 export function sleepSegments(s){const rule=s.sleepSchedule||{start:'22:00',end:'06:00',enabled:true};if(rule.enabled===false)return [];const valid=t=>typeof t==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(t);if(!valid(rule.start)||!valid(rule.end)||rule.start===rule.end)return [];const hour=t=>+t.slice(0,2)+ +t.slice(3)/60,a=hour(rule.start),b=hour(rule.end);return a<b?[[a,b]]:[[0,b],[a,24]]}
 
-export function dayZones(s,now=Date.now()){const sleep=sleepSegments(s),work=[];for(const half of [0,1]){const data=halfDay(s,half,now);for(const segment of data.segments)work.push([half*12+(segment.start-data.start)/(data.end-data.start)*12,half*12+(segment.end-data.start)/(data.end-data.start)*12])}const cuts=[...new Set([0,24,...sleep.flat(),...work.flat()])].sort((a,b)=>a-b),out=[];for(let i=0;i<cuts.length-1;i++){const start=cuts[i],end=cuts[i+1],mid=(start+end)/2,kind=work.some(([a,b])=>mid>=a&&mid<b)?'WORK':sleep.some(([a,b])=>mid>=a&&mid<b)?'SLEEP':'AWAKE';if(out.at(-1)?.kind===kind)out.at(-1).end=end;else out.push({start,end,kind})}return out}
+function baseDayZones(s,now=Date.now()){const sleep=sleepSegments(s),work=[];for(const half of [0,1]){const data=halfDay(s,half,now);for(const segment of data.segments)work.push([half*12+(segment.start-data.start)/(data.end-data.start)*12,half*12+(segment.end-data.start)/(data.end-data.start)*12])}const cuts=[...new Set([0,24,...sleep.flat(),...work.flat()])].sort((a,b)=>a-b),out=[];for(let i=0;i<cuts.length-1;i++){const start=cuts[i],end=cuts[i+1],mid=(start+end)/2,kind=work.some(([a,b])=>mid>=a&&mid<b)?'WORK':sleep.some(([a,b])=>mid>=a&&mid<b)?'SLEEP':'AWAKE';if(out.at(-1)?.kind===kind)out.at(-1).end=end;else out.push({start,end,kind})}return out}
 
 
 export function clockTrail(now=Date.now()){const hour=hourOf(now),parts=[];for(let i=0;i<24;i++){const from=(hour-(i+1)/16+24)%24,to=(hour-i/16+24)%24,opacity=(1-i/24)*.65;if(to<from){parts.push({from,to:24,opacity},{from:0,to,opacity})}else parts.push({from,to,opacity})}return parts}
@@ -31,3 +32,5 @@ export const centerClockLabel=(now=Date.now())=>new Date(now).getHours()<12?'06:
 export function scheduleDraft(s,kind){if(kind==='work')return {start:s.start,end:s.end};const sleep={start:'22:00',end:'06:00',enabled:true,...s.sleepSchedule};return kind==='awake'?{start:sleep.end,end:sleep.start,enabled:sleep.enabled}:{...sleep}}
 export function applyScheduleEdit(s,kind,draft){if(!['work','sleep','awake'].includes(kind)||!validTime(draft.start)||!validTime(draft.end)||draft.start===draft.end)throw Error('Укажите разное время начала и конца');if(kind==='work')return {...s,start:draft.start,end:draft.end};return {...s,sleepSchedule:{...(s.sleepSchedule||{}),start:kind==='awake'?draft.end:draft.start,end:kind==='awake'?draft.start:draft.end,enabled:draft.enabled!==false}}}
 export function scheduleLegend(s,now=Date.now()){const format=h=>String(Math.floor(h)).padStart(2,'0')+':'+String(Math.round(h%1*60)).padStart(2,'0'),awake=dayZones(s,now).filter(z=>z.kind==='AWAKE').map(z=>format(z.start)+'–'+format(z.end)).join(' · ');return {work:s.start+'–'+s.end,awake:awake||'Нет свободного окна',sleep:s.sleepSchedule?.enabled===false?'Выключен':(s.sleepSchedule?.start||'22:00')+'–'+(s.sleepSchedule?.end||'06:00')}}
+
+export function dayZones(s,now=Date.now()){return overlayDayPeriods(baseDayZones(s,now),s.dayPeriods)}

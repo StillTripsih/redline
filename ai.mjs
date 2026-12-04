@@ -1,9 +1,9 @@
-import {mobilityCoverage,isUnknown} from './mobility.mjs?v=6.19.0';
-import {responseLanguage} from './i18n.mjs?v=6.19.0';
-import {activitySource} from './companion.mjs?v=6.19.0';
+import {mobilityCoverage,isUnknown} from './mobility.mjs?v=6.20.0';
+import {responseLanguage} from './i18n.mjs?v=6.20.0';
+import {activitySource} from './companion.mjs?v=6.20.0';
 const dayString=ts=>{const d=new Date(ts);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-import {validateModes} from './routines.mjs?v=6.19.0';
-import {validateSettings,validateSound,breakOptions} from './settings.mjs?v=6.19.0';import {validateHealth,healthOptions} from './health.mjs?v=6.19.0';import {validTime} from './core.mjs?v=6.19.0';
+import {validateModes} from './routines.mjs?v=6.20.0';
+import {validateSettings,validateSound,breakOptions} from './settings.mjs?v=6.20.0';import {validateHealth,healthOptions} from './health.mjs?v=6.20.0';import {validTime} from './core.mjs?v=6.20.0';
 export const CONNECTION_KEY='redline_ai_connection';let current=null;try{current=JSON.parse(localStorage.getItem(CONNECTION_KEY)||'null')}catch{}
 export const PENDING_KEY='redline_ai_pending';let pending=null;try{pending=JSON.parse(localStorage.getItem(PENDING_KEY)||'null')}catch{}
 export const getConnection=()=>current;export const getPendingConnection=()=>pending;
