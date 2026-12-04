@@ -1,18 +1,19 @@
-import {rows,helpRows,extraRows,deskRows,lineRows,exerciseRows,approvedRows,mobilityRows,coverageRows,mobilityActionRows,controlsRows,reminderControlRows,referenceRows,sharedStyleRows,contextRows,fitRows} from './translations.mjs?v=6.14.0';
-export const LANGUAGES=[['ru','Русский','ru-RU'],['uk','Українська','uk-UA'],['th','ไทย','th-TH'],['de','Deutsch','de-DE']];
+import {english} from './english.mjs?v=6.15.0';
+import {rows,helpRows,extraRows,deskRows,lineRows,exerciseRows,approvedRows,mobilityRows,coverageRows,mobilityActionRows,controlsRows,reminderControlRows,referenceRows,sharedStyleRows,contextRows,fitRows,languageRows} from './translations.mjs?v=6.15.0';
+export const LANGUAGES=[['en','English','en-US'],['ru','Русский','ru-RU'],['uk','Українська','uk-UA'],['th','ไทย','th-TH'],['de','Deutsch','de-DE']];
 export const SHARE_URL='https://stilltripsih.github.io/redline/';
 const KEY='redline_language';
 export function readLanguage(storage){try{const code=(storage??globalThis.localStorage)?.getItem(KEY);return LANGUAGES.some(x=>x[0]===code)?code:'ru'}catch{return 'ru'}}
 let language=readLanguage();
 export const getLanguage=()=>language;
 export const getLocale=()=>LANGUAGES.find(x=>x[0]===language)[2];
-export const responseLanguage=()=>({ru:'Russian',uk:'Ukrainian',th:'Thai',de:'German'})[language];
-const catalog=new Map([...rows,...helpRows,...extraRows,...deskRows,...lineRows,...exerciseRows,...approvedRows,...mobilityRows,...coverageRows,...mobilityActionRows,...controlsRows,...reminderControlRows,...referenceRows,...sharedStyleRows,...contextRows,...fitRows].map(r=>[r[0],r.slice(1)]));
+export const responseLanguage=()=>({en:'English',ru:'Russian',uk:'Ukrainian',th:'Thai',de:'German'})[language];
+const catalog=new Map([...rows,...helpRows,...extraRows,...deskRows,...lineRows,...exerciseRows,...approvedRows,...mobilityRows,...coverageRows,...mobilityActionRows,...controlsRows,...reminderControlRows,...referenceRows,...sharedStyleRows,...contextRows,...fitRows,...languageRows].map(r=>[r[0],[...r.slice(1),english[r[0]]]]));
 const escape=value=>value.replace(/[.*+?^$\{\}()|[\]\\]/g,'\\$&');
 const fragmentCatalog=new Map([...catalog].map(([key,values])=>[key.trim(),values.map(value=>value.trim())]));
 const fragments=[...fragmentCatalog.keys()].filter(x=>x.length>=2).sort((a,b)=>b.length-a.length);
 const pattern=new RegExp('(?<![\\p{L}])(?:'+fragments.map(escape).join('|')+')(?![\\p{L}])','gu');
-export function translate(text,code=language){if(code==='ru'||typeof text!=='string')return text;const index={uk:0,th:1,de:2}[code];if(index===undefined)return text;const exact=catalog.get(text);if(exact)return exact[index];const trim=text.trim(),value=catalog.get(trim);if(value)return text.replace(trim,value[index]);return text.replace(pattern,key=>fragmentCatalog.get(key)[index])}
+export function translate(text,code=language){if(code==='ru'||typeof text!=='string')return text;const index={uk:0,th:1,de:2,en:3}[code];if(index===undefined)return text;const exact=catalog.get(text);if(exact)return exact[index];const trim=text.trim(),value=catalog.get(trim);if(value)return text.replace(trim,value[index]);return text.replace(pattern,key=>fragmentCatalog.get(key)[index])}
 export function setLanguage(code,storage=globalThis.localStorage){if(!LANGUAGES.some(x=>x[0]===code))throw Error('Unknown language');storage?.setItem(KEY,code);language=code;if(typeof document!=='undefined'){document.documentElement.lang=code;document.dispatchEvent(new CustomEvent('redline-language',{detail:code}))}return code}
 // Translate presentation only: input values, saved names/descriptions, keys and history are never rewritten.
 export function mountLocalization(doc=document){const originals=new WeakMap(),attributes=new WeakMap();const ignored=node=>node.parentElement?.closest('script,style,textarea,pre,code,[data-no-translate],[data-user-content]');
