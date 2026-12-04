@@ -2,3 +2,5 @@ export function fitPeriodHeights(total,periods,expanded=-1,preferred=0,minCollap
 export function tickStep(hours,pixels){for(const step of [1/6,.25,.5,1,2,3,6,12,24])if(pixels/(hours/step)>=18)return step;return 24}
 
 export function axisAvailable(bodyHeight,heroHeight,paddingTop=0,paddingBottom=0,gap=0){return Math.max(0,bodyHeight-heroHeight-paddingTop-paddingBottom-gap-8)}
+
+export function fitWithNext(total,periods,expanded,preferred,next,minCollapsed=22){if(next<0||next>=periods.length||periods.length<2)return fitPeriodHeights(total,periods,expanded,preferred,minCollapsed);if(next===expanded)return fitPeriodHeights(total,periods,expanded,Math.max(110,preferred),minCollapsed);const reserve=Math.min(110,total*.3),rest=periods.filter((_,i)=>i!==next),index=expanded<0?-1:expanded>next?expanded-1:expanded,heights=fitPeriodHeights(total-reserve,rest,index,preferred,minCollapsed);heights.splice(next,0,reserve);return heights}
